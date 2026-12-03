@@ -217,4 +217,3 @@ document.addEventListener('keydown', (e) => {
     }
   }
 });
-```[cite: 3, 4, 5, 6]
