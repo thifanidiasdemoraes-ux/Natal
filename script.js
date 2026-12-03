@@ -1,3 +1,10 @@
+// Arquivo de lógica: script.js
+
+// Destino obrigatório das respostas do formulário Escuta CEU
+const DESTINO_EMAIL = 'michele.borges@phorte.org.br';
+// Opcional: informe um endpoint POST (ex.: FormSubmit/Formspree/backend próprio) para envio automático sem abrir cliente de e-mail
+const DESTINO_EMAIL_ENDPOINT = '';
+
 // Elementos do DOM
 const splashScreen = document.getElementById('splash-screen');
 const mainScreen = document.getElementById('main-screen');
@@ -48,11 +55,12 @@ window.handleImageFallback = handleImageFallback;
 // SISTEMA DE PARTÍCULAS DOURADAS (CANVAS)
 // =========================================================
 const canvas = document.getElementById('particle-canvas');
-const ctx = canvas.getContext('2d');
+const ctx = canvas ? canvas.getContext('2d') : null;
 let particles = [];
 let ambientParticles = [];
 
 function initAmbientParticles() {
+  if (!canvas) return;
   ambientParticles = [];
   const count = Math.min(45, Math.floor(window.innerWidth / 28));
   for (let i = 0; i < count; i++) {
@@ -69,16 +77,15 @@ function initAmbientParticles() {
 }
 
 function resizeCanvas() {
+  if (!canvas) return;
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
   initAmbientParticles();
 }
 
-window.addEventListener('resize', resizeCanvas);
-resizeCanvas();
-
 // Explosão de partículas douradas ao clicar
 function spawnGoldenBurst(originX, originY, amount = 75) {
+  if (!ctx) return;
   const colors = ['#ffe7a3', '#ffd166', '#d4af37', '#ffffff', '#ff9f43'];
   for (let i = 0; i < amount; i++) {
     const angle = Math.random() * Math.PI * 2;
@@ -98,6 +105,7 @@ function spawnGoldenBurst(originX, originY, amount = 75) {
 }
 
 function animateParticles() {
+  if (!canvas || !ctx) return;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   // Desenhar partículas ambientes
@@ -144,7 +152,12 @@ function animateParticles() {
 
   requestAnimationFrame(animateParticles);
 }
-animateParticles();
+
+if (canvas && ctx) {
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+  animateParticles();
+}
 
 // =========================================================
 // NAVEGAÇÃO ENTRE TELA INICIAL E TELA PRINCIPAL
@@ -165,13 +178,15 @@ function enterExperience(event) {
   }
 
   spawnGoldenBurst(originX, originY, 90);
-  transitionFlash.classList.add('active');
+  if (transitionFlash) transitionFlash.classList.add('active');
 
   setTimeout(() => {
-    transitionFlash.classList.remove('active');
-    splashScreen.classList.add('hidden');
-    mainScreen.classList.add('visible');
-    mainScreen.setAttribute('aria-hidden', 'false');
+    if (transitionFlash) transitionFlash.classList.remove('active');
+    if (splashScreen) splashScreen.classList.add('hidden');
+    if (mainScreen) {
+      mainScreen.classList.add('visible');
+      mainScreen.setAttribute('aria-hidden', 'false');
+    }
     isTransitioning = false;
   }, 380);
 }
@@ -180,11 +195,13 @@ function returnToSplash() {
   if (isTransitioning) return;
   isTransitioning = true;
 
-  mainScreen.classList.remove('visible');
-  mainScreen.setAttribute('aria-hidden', 'true');
+  if (mainScreen) {
+    mainScreen.classList.remove('visible');
+    mainScreen.setAttribute('aria-hidden', 'true');
+  }
 
   setTimeout(() => {
-    splashScreen.classList.remove('hidden');
+    if (splashScreen) splashScreen.classList.remove('hidden');
     isTransitioning = false;
   }, 300);
 }
@@ -203,38 +220,97 @@ if (celebrateBtn) {
   });
 }
 
-// Envio do formulário Escuta CEU
+// Monta assunto e corpo do e-mail com as respostas do formulário
+function buildEmailPayload(dados) {
+  const assunto = `Respostas Escuta CEU${dados.ceu ? ` - ${dados.ceu}` : ''}${dados.nome ? ` (${dados.nome})` : ''}`;
+  const corpo = [
+    `Destinatário: ${DESTINO_EMAIL}`,
+    `CEU: ${dados.ceu || 'Não informado'}`,
+    `Nome: ${dados.nome || 'Não informado'}`,
+    `Telefone / WhatsApp: ${dados.telefone || 'Não informado'}`,
+    '',
+    '1. Quais atividades ou iniciativas você gostaria que o CEU oferecesse nas áreas de Cultura e Esporte?',
+    dados.q1 || 'Não respondido',
+    '',
+    '2. O que podemos melhorar? Cultura e Esporte',
+    dados.q2 || 'Não respondido',
+    '',
+    '3. Deixe sua sugestão, elogio ou comentário:',
+    dados.q3 || 'Não respondido'
+  ].join('\n');
+
+  return { assunto, corpo };
+}
+
+// Envio do formulário Escuta CEU para DESTINO_EMAIL
 if (escutaForm && formFeedback) {
-  escutaForm.addEventListener('submit', (e) => {
+  escutaForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const selectedCeu = escutaForm.querySelector('input[name="ceu"]:checked');
-    const nome = escutaForm.elements.nome.value.trim();
-    const telefone = escutaForm.elements.telefone.value.trim();
-    const q1 = escutaForm.elements.atividades_cultura_esporte.value.trim();
-    const q2 = escutaForm.elements.melhorias_cultura_esporte.value.trim();
-    const q3 = escutaForm.elements.sugestao_elogio_comentario.value.trim();
+    const dados = {
+      ceu: selectedCeu ? selectedCeu.value : '',
+      nome: escutaForm.elements.nome ? escutaForm.elements.nome.value.trim() : '',
+      telefone: escutaForm.elements.telefone ? escutaForm.elements.telefone.value.trim() : '',
+      q1: escutaForm.elements.atividades_cultura_esporte ? escutaForm.elements.atividades_cultura_esporte.value.trim() : '',
+      q2: escutaForm.elements.melhorias_cultura_esporte ? escutaForm.elements.melhorias_cultura_esporte.value.trim() : '',
+      q3: escutaForm.elements.sugestao_elogio_comentario ? escutaForm.elements.sugestao_elogio_comentario.value.trim() : ''
+    };
 
-    if (!selectedCeu && !nome && !q1 && !q2 && !q3) {
+    if (!dados.ceu && !dados.nome && !dados.q1 && !dados.q2 && !dados.q3) {
       formFeedback.textContent = 'Preencha ao menos o CEU, seu nome ou uma resposta antes de enviar.';
       formFeedback.classList.add('error');
       return;
     }
 
-    formFeedback.classList.remove('error');
-    const ceuLabel = selectedCeu ? ` (${selectedCeu.value})` : '';
-    formFeedback.textContent = `Obrigado${nome ? `, ${nome}` : ''}! Sua participação no Escuta CEU${ceuLabel} foi registrada.`;
-
+    const { assunto, corpo } = buildEmailPayload(dados);
     const submitBtn = document.getElementById('submit-ceu-btn');
     if (submitBtn) {
       const rect = submitBtn.getBoundingClientRect();
       spawnGoldenBurst(rect.left + rect.width / 2, rect.top, 60);
     }
 
-    escutaForm.reset();
-    if (telefone) {
-      escutaForm.elements.telefone.value = '';
+    if (DESTINO_EMAIL_ENDPOINT) {
+      try {
+        const resp = await fetch(DESTINO_EMAIL_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            to: DESTINO_EMAIL,
+            _replyto: DESTINO_EMAIL,
+            subject: assunto,
+            message: corpo,
+            ...dados
+          })
+        });
+
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status}`);
+        }
+
+        formFeedback.classList.remove('error');
+        formFeedback.textContent = `Resposta enviada para ${DESTINO_EMAIL}!`;
+        escutaForm.reset();
+        return;
+      } catch (err) {
+        formFeedback.classList.add('error');
+        formFeedback.textContent = `Falha no envio automático para ${DESTINO_EMAIL}. Abrindo seu e-mail...`;
+      }
     }
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        await navigator.clipboard.writeText(`Para: ${DESTINO_EMAIL}\nAssunto: ${assunto}\n\n${corpo}`);
+      } catch (_) {
+        // Ignora bloqueio de clipboard
+      }
+    }
+
+    const mailtoUrl = `mailto:${encodeURIComponent(DESTINO_EMAIL)}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+    window.location.href = mailtoUrl;
+
+    formFeedback.classList.remove('error');
+    formFeedback.textContent = `Preparado para ${DESTINO_EMAIL} (resumo copiado e e-mail aberto). Para envio automático sem abrir e-mail, configure DESTINO_EMAIL_ENDPOINT no script.js.`;
   });
 }
 

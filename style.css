@@ -1,3 +1,4 @@
+/* Arquivo de estilos: style.css */
 :root {
   --gold-light: #ffe7a3;
   --gold-main: #d4af37;
@@ -562,6 +563,19 @@ html, body {
 .ceu-footer-banner span {
   margin: 0 0.35rem;
   color: #5a6570;
+}
+
+.ceu-credits-footer {
+  margin-top: 0.45rem;
+  text-align: center;
+  font-size: clamp(0.78rem, 1.05vw, 0.88rem);
+  font-weight: 500;
+  color: #4f5963;
+}
+
+.ceu-credits-footer span {
+  margin: 0 0.4rem;
+  color: var(--gold-dark);
 }
 
 /* Responsividade */
