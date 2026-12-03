@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AvançaTech &amp; Fundação Paulistana — Um Natal de União, Conhecimento e Esperança</title>
+
+  <!-- Fontes do Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Arquivo CSS externo -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Canvas para partículas douradas e brilho festivo -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Flash dourado de transição -->
+  <div id="transition-flash"></div>
+
+  <!-- =========================================================
+       TELA 1: ABERTURA COM A IMAGEM DE FUNDO E BOTÃO ENTRAR
+  ========================================================= -->
+  <section id="splash-screen" aria-label="Tela de Boas-Vindas de Natal">
+    <div id="image-stage">
+      <!-- Imagem original do projeto -->
+      <img
+        id="hero-img"
+        src="imagem/image_3.jpg"
+        alt="AvançaTech e Fundação Paulistana - Um Natal de união, conhecimento e esperança."
+        onerror="handleImageError(this)"
+      />
+
+      <!-- Fallback caso a imagem não seja encontrada localmente -->
+      <div id="fallback-banner" aria-live="polite">
+        <div class="fallback-logos">
+          <span><strong>AVANÇATECH</strong></span>
+          <span>|</span>
+          <span><strong>FUNDAÇÃO PAULISTANA</strong><br><small>DE EDUCAÇÃO, TECNOLOGIA E CULTURA</small></span>
+        </div>
+        <p class="fallback-quote">“Um Natal de união, conhecimento e esperança.”</p>
+        <p class="fallback-note">(Nota: Certifique-se de que o arquivo <code>imagem/image_3.jpg</code> existe na pasta do projeto)</p>
+      </div>
+
+      <!-- Brilhos sutis das luzinhas de Natal nas guirlandas -->
+      <div class="fairy-light" style="top: 6%; left: 14%; animation-delay: 0s;"></div>
+      <div class="fairy-light" style="top: 11%; left: 22%; animation-delay: 0.7s;"></div>
+      <div class="fairy-light" style="top: 4%; left: 31%; animation-delay: 1.4s;"></div>
+      <div class="fairy-light" style="top: 5%; right: 28%; animation-delay: 0.3s;"></div>
+      <div class="fairy-light" style="top: 9%; right: 18%; animation-delay: 1.1s;"></div>
+      <div class="fairy-light" style="top: 16%; right: 11%; animation-delay: 1.8s;"></div>
+      <div class="fairy-light" style="top: 38%; left: 6%; animation-delay: 0.5s;"></div>
+      <div class="fairy-light" style="top: 42%; right: 5%; animation-delay: 1.2s;"></div>
+
+      <!-- Hotspot circular exatamente sobre o botão vermelho com a árvore na imagem -->
+      <button
+        id="tree-hotspot"
+        type="button"
+        aria-label="Entrar na experiência de Natal"
+        title="Clique para Entrar"
+      >
+        <span class="pulse-ring"></span>
+        <span class="pulse-ring"></span>
+        <span class="hotspot-tooltip">Clique para Entrar</span>
+      </button>
+
+      <!-- Botão explícito e acessível para entrar -->
+      <div class="enter-cta-wrapper">
+        <button id="enter-btn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2L4.5 12h4.2L4 18h6.5v4h3v-4H20l-4.7-6h4.2L12 2z"/>
+          </svg>
+          <span>Entrar</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TELA 2: CONTEÚDO PRINCIPAL (APÓS CLICAR EM ENTRAR)
+  ========================================================= -->
+  <main id="main-screen" aria-hidden="true">
+    <div class="main-container">
+      <!-- Cabeçalho com logotipos institucionais -->
+      <header class="brand-header">
+        <!-- Logo AvançaTech -->
+        <div class="logo-avancatech" aria-label="AvançaTech">
+          <svg class="avanca-chevrons" viewBox="0 0 64 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M22 6H54L38 30H29L41 13H22V6Z" fill="#0F6B72"/>
+            <path d="M10 16H40L25 38H17L28 22H10V16Z" fill="#E8DFD3"/>
+          </svg>
+          <span class="avanca-wordmark">AVANÇA<span>TECH</span></span>
+        </div>
+
+        <div class="brand-divider" role="separator"></div>
+
+        <!-- Logo Fundação Paulistana -->
+        <div class="logo-fundacao" aria-label="Fundação Paulistana de Educação, Tecnologia e Cultura">
+          <svg class="fp-monogram" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 14H46M18 14V50M18 30H38" stroke="#A89A8A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 22H46C50.4183 22 54 25.5817 54 30C54 34.4183 50.4183 38 46 38H32V52" stroke="#B31D22" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="22" r="2.5" fill="#A89A8A"/>
+            <circle cx="12" cy="38" r="2.5" fill="#A89A8A"/>
+            <circle cx="52" cy="46" r="2.5" fill="#A89A8A"/>
+          </svg>
+          <div class="fp-text">
+            <strong>FUNDAÇÃO</strong>
+            <strong>PAULISTANA</strong>
+            <span>DE EDUCAÇÃO, TECNOLOGIA E CULTURA</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Ornamento com Pinheiro -->
+      <div class="tree-ornament">
+        <span class="ornament-line"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2L5 11h3.8L4.5 17h6v5h3v-5h6l-4.3-6H19L12 2z"/>
+        </svg>
+        <span class="ornament-line"></span>
+      </div>
+
+      <!-- Mensagem Principal -->
+      <section class="hero-message">
+        <h1 class="main-quote">“Um Natal de união, conhecimento e esperança.”</h1>
+        <p class="subtitle">
+          Que a luz desta época inspire novas conquistas, fortaleça laços e transforme o futuro através da educação, da tecnologia e da cultura.
+        </p>
+      </section>
+
+      <!-- Três Pilares da Mensagem -->
+      <section class="pillars-grid" aria-label="Pilares da Mensagem de Natal">
+        <article class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <h3>União</h3>
+          <p>Celebramos as conexões humanas, a colaboração e o espírito solidário que impulsionam nossa comunidade todos os dias.</p>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </div>
+          <h3>Conhecimento</h3>
+          <p>Acreditamos no poder transformador da educação, da inovação tecnológica e da cultura para abrir novos caminhos.</p>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+          <h3>Esperança</h3>
+          <p>Renovamos nossos votos para um novo ciclo repleto de oportunidades, realizações e impacto positivo para todos.</p>
+        </article>
+      </section>
+
+      <!-- Ações Inferiores -->
+      <footer class="main-actions">
+        <button id="celebrate-btn" class="btn-secondary btn-gold" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z"/>
+          </svg>
+          Celebrar o Natal
+        </button>
+
+        <button id="back-btn" class="btn-secondary" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Voltar à Tela Inicial
+        </button>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Arquivo JavaScript externo -->
+  <script src="script.js"></script>
+</body>
+</html>
