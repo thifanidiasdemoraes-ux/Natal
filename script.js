@@ -6,6 +6,8 @@ const enterBtn = document.getElementById('enter-btn');
 const backBtn = document.getElementById('back-btn');
 const celebrateBtn = document.getElementById('celebrate-btn');
 const transitionFlash = document.getElementById('transition-flash');
+const escutaForm = document.getElementById('escuta-ceu-form');
+const formFeedback = document.getElementById('form-feedback');
 
 // Fallback caso a imagem local não carregue
 function handleImageError(imgElement) {
@@ -201,9 +203,47 @@ if (celebrateBtn) {
   });
 }
 
+// Envio do formulário Escuta CEU
+if (escutaForm && formFeedback) {
+  escutaForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const selectedCeu = escutaForm.querySelector('input[name="ceu"]:checked');
+    const nome = escutaForm.elements.nome.value.trim();
+    const telefone = escutaForm.elements.telefone.value.trim();
+    const q1 = escutaForm.elements.atividades_cultura_esporte.value.trim();
+    const q2 = escutaForm.elements.melhorias_cultura_esporte.value.trim();
+    const q3 = escutaForm.elements.sugestao_elogio_comentario.value.trim();
+
+    if (!selectedCeu && !nome && !q1 && !q2 && !q3) {
+      formFeedback.textContent = 'Preencha ao menos o CEU, seu nome ou uma resposta antes de enviar.';
+      formFeedback.classList.add('error');
+      return;
+    }
+
+    formFeedback.classList.remove('error');
+    const ceuLabel = selectedCeu ? ` (${selectedCeu.value})` : '';
+    formFeedback.textContent = `Obrigado${nome ? `, ${nome}` : ''}! Sua participação no Escuta CEU${ceuLabel} foi registrada.`;
+
+    const submitBtn = document.getElementById('submit-ceu-btn');
+    if (submitBtn) {
+      const rect = submitBtn.getBoundingClientRect();
+      spawnGoldenBurst(rect.left + rect.width / 2, rect.top, 60);
+    }
+
+    escutaForm.reset();
+    if (telefone) {
+      escutaForm.elements.telefone.value = '';
+    }
+  });
+}
+
 // Suporte à tecla Enter na tela inicial
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && splashScreen && !splashScreen.classList.contains('hidden')) {
+    const activeTag = document.activeElement && document.activeElement.tagName;
+    if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+
     const targetEl = treeHotspot || enterBtn;
     if (targetEl) {
       const rect = targetEl.getBoundingClientRect();

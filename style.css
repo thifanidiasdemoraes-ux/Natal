@@ -5,6 +5,7 @@
   --crimson: #8f1116;
   --crimson-bright: #c41e24;
   --teal-brand: #0f6b72;
+  --ceu-blue: #1f6fb2;
   --cream-bg: #f6efe6;
   --dark-bg: #140907;
   --dark-card: #21100c;
@@ -25,7 +26,6 @@ html, body {
   background-color: var(--dark-bg);
   font-family: 'Montserrat', sans-serif;
   color: var(--text-light);
-  user-select: none;
 }
 
 /* Canvas de partículas douradas em tela cheia */
@@ -49,6 +49,7 @@ html, body {
   justify-content: center;
   background: radial-gradient(circle at center, #2c1610 0%, #0e0504 100%);
   z-index: 20;
+  user-select: none;
   transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
               transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
               visibility 0.9s;
@@ -290,7 +291,7 @@ html, body {
 }
 
 /* =========================================================
-   TELA 2: CONTEÚDO PRINCIPAL DE BOAS-VINDAS
+   TELA 2: FORMULÁRIO SOBRE A IMAGEM DE FUNDO
 ========================================================= */
 #main-screen {
   position: fixed;
@@ -303,8 +304,8 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  padding: clamp(1.5rem, 4vh, 3rem) clamp(1rem, 4vw, 3rem);
+  justify-content: flex-start;
+  padding: clamp(1.25rem, 3.5vh, 2.5rem) clamp(1rem, 4vw, 3rem);
   opacity: 0;
   visibility: hidden;
   transform: translateY(18px);
@@ -318,222 +319,192 @@ html, body {
   transform: translateY(0);
 }
 
-/* Moldura interna elegante */
+/* Cartão do formulário sobre o fundo */
 .main-container {
   width: 100%;
-  max-width: 1060px;
+  max-width: 880px;
   margin: auto;
-  border: 1px solid rgba(212, 175, 55, 0.28);
+  border: 1px solid rgba(212, 175, 55, 0.45);
   border-radius: 16px;
-  background: rgba(28, 14, 11, 0.72);
+  background: rgba(252, 249, 244, 0.94);
+  color: #1f2429;
   backdrop-filter: blur(12px);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(212, 175, 55, 0.06);
-  padding: clamp(1.75rem, 4vw, 3.25rem);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(212, 175, 55, 0.08);
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
   position: relative;
 }
 
-/* Detalhes de canto dourados */
-.main-container::before,
-.main-container::after {
-  content: '';
-  position: absolute;
-  width: 28px;
-  height: 28px;
-  border-color: var(--gold-main);
-  border-style: solid;
-  pointer-events: none;
-  opacity: 0.7;
+/* Cabeçalho CEU */
+.ceu-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
 }
 
-.main-container::before {
-  top: 12px;
-  left: 12px;
-  border-width: 2px 0 0 2px;
-  border-top-left-radius: 6px;
-}
-
-.main-container::after {
-  bottom: 12px;
-  right: 12px;
-  border-width: 0 2px 2px 0;
-  border-bottom-right-radius: 6px;
-}
-
-/* Cabeçalho institucional */
-.brand-header {
+.ceu-brand {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  flex-wrap: wrap;
-  padding-bottom: 1.75rem;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+  gap: 0.65rem;
 }
 
-.brand-divider {
-  width: 1px;
-  height: 54px;
-  background: linear-gradient(to bottom, transparent, rgba(212, 175, 55, 0.55), transparent);
-}
-
-/* Logo AvançaTech estilizado em SVG + Tipografia */
-.logo-avancatech {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.avanca-chevrons {
-  width: 54px;
-  height: 38px;
-}
-
-.avanca-wordmark {
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #f3ece2;
-}
-
-.avanca-wordmark span {
-  color: #269ba4;
-}
-
-/* Logo Fundação Paulistana */
-.logo-fundacao {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.fp-monogram {
+.ceu-emblem {
   width: 48px;
   height: 48px;
   flex-shrink: 0;
 }
 
-.fp-text {
-  text-align: left;
-  line-height: 1.15;
-}
-
-.fp-text strong {
-  display: block;
-  font-size: 1.05rem;
+.ceu-wordmark {
+  font-size: 1.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #f3ece2;
+  color: #1e242b;
 }
 
-.fp-text span {
-  display: block;
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-  margin-top: 3px;
-}
-
-/* Divisor central com pinheiro */
-.tree-ornament {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin: 1.75rem 0 1.25rem;
-}
-
-.ornament-line {
-  height: 1px;
-  width: clamp(60px, 14vw, 150px);
-  background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
-}
-
-.tree-ornament svg {
-  width: 24px;
-  height: 24px;
-  fill: var(--gold-main);
-  filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.5));
-}
-
-/* Frase principal */
-.hero-message {
+.ceu-titles {
   text-align: center;
-  max-width: 760px;
-  margin: 0 auto 2.5rem;
+  padding-right: 4rem;
 }
 
-.main-quote {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+.ceu-main-title {
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  color: var(--ceu-blue);
+  letter-spacing: 0.04em;
+}
+
+.ceu-subtitle {
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  font-weight: 700;
+  color: var(--ceu-blue);
+  margin-top: 0.25rem;
+}
+
+.ceu-helper {
+  font-size: clamp(0.85rem, 1.25vw, 1rem);
+  color: #4f5963;
+  margin-top: 0.2rem;
+}
+
+/* Campos do formulário */
+.ceu-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.ceu-unit-group {
+  border: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+}
+
+.ceu-label {
+  font-size: 0.96rem;
   font-weight: 600;
-  color: var(--gold-light);
-  line-height: 1.25;
-  margin-bottom: 0.9rem;
-  text-shadow: 0 2px 18px rgba(212, 175, 55, 0.25);
+  color: #1f2429;
+  white-space: nowrap;
 }
 
-.subtitle {
-  font-size: clamp(0.92rem, 1.3vw, 1.05rem);
-  color: var(--text-muted);
-  line-height: 1.65;
-  font-weight: 400;
-}
-
-/* Cards dos 3 Pilares (União, Conhecimento, Esperança) */
-.pillars-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-  margin-bottom: 2.25rem;
-}
-
-.pillar-card {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
-  border: 1px solid rgba(212, 175, 55, 0.22);
-  border-radius: 12px;
-  padding: 1.5rem 1.25rem;
-  text-align: center;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.pillar-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(212, 175, 55, 0.65);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(212, 175, 55, 0.12);
-}
-
-.pillar-icon {
-  width: 44px;
-  height: 44px;
-  margin: 0 auto 0.9rem;
-  border-radius: 50%;
-  background: rgba(212, 175, 55, 0.12);
-  border: 1px solid rgba(212, 175, 55, 0.35);
+.ceu-radio-list {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+}
+
+.ceu-radio-option {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  color: var(--gold-light);
+  gap: 0.4rem;
+  font-size: 0.94rem;
+  color: #262c33;
+  cursor: pointer;
 }
 
-.pillar-icon svg {
-  width: 22px;
-  height: 22px;
+.ceu-radio-option input[type="radio"] {
+  accent-color: var(--ceu-blue);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
 }
 
-.pillar-card h3 {
-  font-family: 'Cinzel', serif;
-  font-size: 1.1rem;
-  color: var(--gold-light);
-  margin-bottom: 0.5rem;
-  letter-spacing: 0.05em;
+.ceu-field-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
 }
 
-.pillar-card p {
-  font-size: 0.86rem;
-  color: var(--text-muted);
-  line-height: 1.55;
+.ceu-line-input {
+  flex: 1;
+  min-width: 180px;
+  border: none;
+  border-bottom: 1.5px solid #7e8892;
+  background: transparent;
+  padding: 0.35rem 0.5rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  color: #181d22;
+  outline: none;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.ceu-line-input:focus {
+  border-bottom-color: var(--ceu-blue);
+  background: rgba(31, 111, 178, 0.05);
+}
+
+.ceu-question-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ceu-question-label {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #1f2429;
+  line-height: 1.45;
+}
+
+.ceu-line-textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 54px;
+  border: none;
+  border-bottom: 1.5px solid #7e8892;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 26px,
+    #8c96a0 26px,
+    #8c96a0 27.5px
+  );
+  line-height: 27.5px;
+  padding: 0.15rem 0.4rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.92rem;
+  color: #181d22;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.ceu-line-textarea:focus {
+  border-bottom-color: var(--ceu-blue);
+}
+
+.form-feedback {
+  min-height: 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #156d44;
+  text-align: center;
+}
+
+.form-feedback.error {
+  color: var(--crimson-bright);
 }
 
 /* Rodapé com ações */
@@ -541,29 +512,30 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: 0.85rem;
   flex-wrap: wrap;
+  margin-top: 0.5rem;
 }
 
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 11px 24px;
+  padding: 11px 22px;
   border-radius: 999px;
-  border: 1px solid rgba(212, 175, 55, 0.45);
-  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(158, 123, 30, 0.55);
+  background: rgba(25, 12, 8, 0.88);
   color: var(--gold-light);
   font-family: 'Montserrat', sans-serif;
   font-size: 0.84rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
 .btn-secondary:hover {
-  background: rgba(212, 175, 55, 0.2);
+  background: rgba(38, 18, 12, 0.96);
   border-color: var(--gold-light);
   transform: translateY(-1px);
 }
@@ -579,19 +551,35 @@ html, body {
   box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
 }
 
+.ceu-footer-banner {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: clamp(0.84rem, 1.2vw, 0.98rem);
+  font-weight: 700;
+  color: var(--ceu-blue);
+}
+
+.ceu-footer-banner span {
+  margin: 0 0.35rem;
+  color: #5a6570;
+}
+
 /* Responsividade */
 @media (max-width: 768px) {
-  .pillars-grid {
+  .ceu-header {
     grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 0.9rem;
   }
 
-  .brand-divider {
-    display: none;
+  .ceu-titles {
+    padding-right: 0;
   }
 
-  .brand-header {
+  .ceu-field-row {
     flex-direction: column;
-    gap: 1.25rem;
+    align-items: stretch;
+    gap: 0.35rem;
   }
 
   #tree-hotspot {
