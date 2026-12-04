@@ -9,7 +9,6 @@ const DESTINO_EMAIL_ENDPOINT = '';
 const splashScreen = document.getElementById('splash-screen');
 const mainScreen = document.getElementById('main-screen');
 const treeHotspot = document.getElementById('tree-hotspot');
-const enterBtn = document.getElementById('enter-btn');
 const backBtn = document.getElementById('back-btn');
 const celebrateBtn = document.getElementById('celebrate-btn');
 const transitionFlash = document.getElementById('transition-flash');
@@ -207,9 +206,8 @@ function returnToSplash() {
   }, 300);
 }
 
-// Eventos de clique
+// Eventos de clique (apenas o botão circular na árvore entra no site)
 if (treeHotspot) treeHotspot.addEventListener('click', enterExperience);
-if (enterBtn) enterBtn.addEventListener('click', enterExperience);
 if (backBtn) backBtn.addEventListener('click', returnToSplash);
 
 if (celebrateBtn) {
@@ -321,9 +319,8 @@ document.addEventListener('keydown', (e) => {
     const activeTag = document.activeElement && document.activeElement.tagName;
     if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
 
-    const targetEl = treeHotspot || enterBtn;
-    if (targetEl) {
-      const rect = targetEl.getBoundingClientRect();
+    if (treeHotspot) {
+      const rect = treeHotspot.getBoundingClientRect();
       enterExperience({
         currentTarget: {
           getBoundingClientRect: () => rect

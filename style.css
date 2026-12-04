@@ -149,6 +149,7 @@ html, body {
   50% { opacity: 0.95; transform: scale(1.35); }
 }
 
+/* Única opção de entrada: botão circular sobre a árvore vermelha */
 #tree-hotspot {
   position: absolute;
   left: 50.25%;
@@ -225,60 +226,6 @@ html, body {
 #tree-hotspot:focus-visible .hotspot-tooltip {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
-}
-
-.enter-cta-wrapper {
-  position: absolute;
-  bottom: 4.5%;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 6;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-
-#enter-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: clamp(9px, 1.3vw, 14px) clamp(24px, 3vw, 38px);
-  border-radius: 999px;
-  border: 1.5px solid #f7d97e;
-  background: linear-gradient(135deg, #9c141a 0%, #6d0b0f 100%);
-  color: #fff8e7;
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(0.8rem, 1.15vw, 1rem);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  cursor: pointer;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.65), 0 0 18px rgba(212, 175, 55, 0.35);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-}
-
-#enter-btn:hover,
-#enter-btn:focus-visible {
-  transform: translateY(-2px) scale(1.03);
-  background: linear-gradient(135deg, #b81920 0%, #830e13 100%);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75), 0 0 26px rgba(255, 218, 115, 0.65);
-  outline: none;
-}
-
-#enter-btn:active {
-  transform: translateY(1px) scale(0.98);
-}
-
-#enter-btn svg {
-  width: 18px;
-  height: 18px;
-  fill: #f7d97e;
-  transition: transform 0.3s ease;
-}
-
-#enter-btn:hover svg {
-  transform: scale(1.15);
 }
 
 /* =========================================================
