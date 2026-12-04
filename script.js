@@ -184,6 +184,7 @@ function enterExperience(event) {
     if (transitionFlash) transitionFlash.classList.remove('active');
     if (splashScreen) splashScreen.classList.add('hidden');
     if (mainScreen) {
+      mainScreen.scrollTop = 0;
       mainScreen.classList.add('visible');
       mainScreen.setAttribute('aria-hidden', 'false');
     }
@@ -222,17 +223,17 @@ if (celebrateBtn) {
 
 // Monta assunto e corpo do e-mail com as respostas do formulário
 function buildEmailPayload(dados) {
-  const assunto = `Respostas Escuta CEU${dados.ceu ? ` - ${dados.ceu}` : ''}${dados.nome ? ` (${dados.nome})` : ''}`;
+  const assunto = `Respostas Escuta CEU${dados.ceu ? ` - CEU ${dados.ceu}` : ''}${dados.nome ? ` (${dados.nome})` : ''}`;
   const corpo = [
     `Destinatário: ${DESTINO_EMAIL}`,
-    `CEU: ${dados.ceu || 'Não informado'}`,
+    `Unidade CEU: ${dados.ceu || 'Não informado'}`,
     `Nome: ${dados.nome || 'Não informado'}`,
     `Telefone / WhatsApp: ${dados.telefone || 'Não informado'}`,
     '',
     '1. Quais atividades ou iniciativas você gostaria que o CEU oferecesse nas áreas de Cultura e Esporte?',
     dados.q1 || 'Não respondido',
     '',
-    '2. O que podemos melhorar? Cultura e Esporte',
+    '2. O que podemos melhorar em Cultura e Esporte?',
     dados.q2 || 'Não respondido',
     '',
     '3. Deixe sua sugestão, elogio ou comentário:',
@@ -258,7 +259,7 @@ if (escutaForm && formFeedback) {
     };
 
     if (!dados.ceu && !dados.nome && !dados.q1 && !dados.q2 && !dados.q3) {
-      formFeedback.textContent = 'Preencha ao menos o CEU, seu nome ou uma resposta antes de enviar.';
+      formFeedback.textContent = 'Preencha ao menos a unidade CEU, seu nome ou uma resposta antes de enviar.';
       formFeedback.classList.add('error');
       return;
     }
@@ -289,7 +290,7 @@ if (escutaForm && formFeedback) {
         }
 
         formFeedback.classList.remove('error');
-        formFeedback.textContent = `Resposta enviada para ${DESTINO_EMAIL}!`;
+        formFeedback.textContent = `Resposta enviada com sucesso para ${DESTINO_EMAIL}!`;
         escutaForm.reset();
         return;
       } catch (err) {
@@ -310,7 +311,7 @@ if (escutaForm && formFeedback) {
     window.location.href = mailtoUrl;
 
     formFeedback.classList.remove('error');
-    formFeedback.textContent = `Preparado para ${DESTINO_EMAIL} (resumo copiado e e-mail aberto). Para envio automático sem abrir e-mail, configure DESTINO_EMAIL_ENDPOINT no script.js.`;
+    formFeedback.textContent = `Preparado para ${DESTINO_EMAIL} (resumo copiado e e-mail aberto).`;
   });
 }
 

@@ -8,7 +8,7 @@
   <!-- Fontes do Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Arquivo CSS externo -->
   <link rel="stylesheet" href="style.css" />
@@ -26,11 +26,11 @@
   ========================================================= -->
   <section id="splash-screen" aria-label="Tela de Boas-Vindas de Natal">
     <div id="image-stage">
-      <!-- Imagem original do projeto -->
+      <!-- Nova imagem inicial do projeto -->
       <img
         id="hero-img"
-        src="imagem/image_3.jpg"
-        alt="AvançaTech e Fundação Paulistana - Uma data de união, conhecimento e esperança."
+        src="imagem/WhatsApp Image 2026-12-03 at 19.40.30.jpeg"
+        alt="AvançaTech e Fundação Paulistana - Um tempo de conhecimento, inovação e transformação."
         onerror="handleImageError(this)"
       />
 
@@ -39,10 +39,10 @@
         <div class="fallback-logos">
           <span><strong>AVANÇATECH</strong></span>
           <span>|</span>
-          <span><strong>FUNDAÇÃO PAULISTANA</strong><br><small>DE EDUCAÇÃO, TECNOLOGIA E CULTURA</small></span>
+          <span><strong>FUNDAÇÃO PAULISTANA</strong><br><small>DE EDUCAÇÃO, TECNOLOGIA, E CULTURA</small></span>
         </div>
-        <p class="fallback-quote">“Uma data de união, conhecimento e esperança.”</p>
-        <p class="fallback-note">(Nota: Certifique-se de que o arquivo <code>imagem/image_3.jpg</code> existe na pasta do projeto)</p>
+        <p class="fallback-quote">“Um tempo de conhecimento, inovação e transformação.”</p>
+        <p class="fallback-note">(Nota: Certifique-se de que o arquivo <code>imagem/WhatsApp Image 2026-12-03 at 19.40.30.jpeg</code> existe na pasta do projeto)</p>
       </div>
 
       <!-- Brilhos sutis das luzinhas de Natal nas guirlandas -->
@@ -55,11 +55,11 @@
       <div class="fairy-light" style="top: 38%; left: 6%; animation-delay: 0.5s;"></div>
       <div class="fairy-light" style="top: 42%; right: 5%; animation-delay: 1.2s;"></div>
 
-      <!-- Hotspot circular exatamente sobre o botão vermelho com a árvore na imagem -->
+      <!-- Hotspot circular sobre o botão vermelho com a árvore na imagem -->
       <button
         id="tree-hotspot"
         type="button"
-        aria-label="Entrar na experiência de Natal"
+        aria-label="Entrar no formulário Escuta CEU"
         title="Clique para Entrar"
       >
         <span class="pulse-ring"></span>
@@ -80,116 +80,155 @@
   </section>
 
   <!-- =========================================================
-       TELA 2: FORMULÁRIO ESCUTA CEU SOBRE O FUNDO
+       TELA 2: FORMULÁRIO ESCUTA CEU (IDENTIDADE VISUAL CEU)
   ========================================================= -->
   <main id="main-screen" aria-hidden="true">
     <div class="main-container">
+      <!-- Faixa superior de identificação institucional (Azul CEU + Pilares) -->
+      <div class="ceu-top-bar" aria-hidden="true">
+        <span class="bar-blue"></span>
+        <span class="bar-green"></span>
+        <span class="bar-yellow"></span>
+        <span class="bar-orange"></span>
+      </div>
+
       <header class="ceu-header">
-        <div class="ceu-brand" aria-label="CEU">
-          <svg class="ceu-emblem" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M8 8H24V16H16V24H8V8Z" fill="#2A8F5D"/>
-            <path d="M32 8H48V24H40V16H32V8Z" fill="#D9483B"/>
-            <path d="M8 32H16V40H24V48H8V32Z" fill="#1F6FB2"/>
-            <path d="M40 32H48V48H32V40H40V32Z" fill="#E6B333"/>
-          </svg>
-          <span class="ceu-wordmark">CEU</span>
+        <div class="ceu-brand" aria-label="Marca CEU">
+          <div class="ceu-logo-box">
+            <svg class="ceu-emblem" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M8 8H24V16H16V24H8V8Z" fill="#2E7D32"/>
+              <path d="M32 8H48V24H40V16H32V8Z" fill="#F2994A"/>
+              <path d="M8 32H16V40H24V48H8V32Z" fill="#0057A8"/>
+              <path d="M40 32H48V48H32V40H40V32Z" fill="#F2C94C"/>
+            </svg>
+            <span class="ceu-wordmark">CEU</span>
+          </div>
+          <span class="ceu-brand-tag">Sistema de Orientação Comunitária</span>
         </div>
 
         <div class="ceu-titles">
+          <span class="ceu-pill-institutional">Participação &amp; Protagonismo</span>
           <h1 class="ceu-main-title">ESCUTA CEU</h1>
           <p class="ceu-subtitle">A comunidade tem voz!</p>
-          <p class="ceu-helper">Sua opinião ajuda a construir um CEU melhor!</p>
+          <p class="ceu-helper">Sua opinião ajuda a construir um CEU mais acolhedor, acessível e vivo.</p>
         </div>
       </header>
 
+      <!-- Pilares de orientação rápida conforme o briefing -->
+      <div class="ceu-pillars" aria-label="Eixos do CEU">
+        <span class="pillar-badge pillar-blue">● Educação &amp; Acolhimento</span>
+        <span class="pillar-badge pillar-green">▲ Esporte &amp; Acesso</span>
+        <span class="pillar-badge pillar-yellow">■ Lazer &amp; Pertencimento</span>
+        <span class="pillar-badge pillar-orange">◆ Cultura &amp; Protagonismo</span>
+      </div>
+
       <form id="escuta-ceu-form" class="ceu-form" novalidate>
+        <!-- Bloco 1: Onde (Unidade CEU) -->
         <fieldset class="ceu-unit-group">
-          <legend class="ceu-label">CEU:</legend>
+          <legend class="ceu-label">
+            <span class="step-tag">Onde?</span> Selecione a unidade CEU:
+          </legend>
           <div class="ceu-radio-list">
             <label class="ceu-radio-option">
               <input type="radio" name="ceu" value="Rei Pelé" />
-              <span>Rei Pelé</span>
+              <span>CEU Rei Pelé</span>
             </label>
             <label class="ceu-radio-option">
               <input type="radio" name="ceu" value="Papa Francisco" />
-              <span>Papa Francisco</span>
+              <span>CEU Papa Francisco</span>
             </label>
             <label class="ceu-radio-option">
               <input type="radio" name="ceu" value="Silvio Santos" />
-              <span>Silvio Santos</span>
+              <span>CEU Silvio Santos</span>
             </label>
             <label class="ceu-radio-option">
               <input type="radio" name="ceu" value="Padre Ticão" />
-              <span>Padre Ticão</span>
+              <span>CEU Padre Ticão</span>
             </label>
           </div>
         </fieldset>
 
-        <div class="ceu-field-row">
-          <label for="nome-input" class="ceu-label">Nome:</label>
-          <input
-            id="nome-input"
-            name="nome"
-            type="text"
-            class="ceu-line-input"
-            placeholder="Digite seu nome"
-          />
+        <!-- Bloco 2: Identificação -->
+        <div class="ceu-identity-grid">
+          <div class="ceu-field-row">
+            <label for="nome-input" class="ceu-label">Nome:</label>
+            <input
+              id="nome-input"
+              name="nome"
+              type="text"
+              class="ceu-line-input"
+              placeholder="Digite seu nome completo"
+            />
+          </div>
+
+          <div class="ceu-field-row">
+            <label for="telefone-input" class="ceu-label">Telefone / WhatsApp:</label>
+            <input
+              id="telefone-input"
+              name="telefone"
+              type="tel"
+              class="ceu-line-input"
+              placeholder="(11) 99999-9999"
+            />
+          </div>
         </div>
 
-        <div class="ceu-field-row">
-          <label for="telefone-input" class="ceu-label">Telefone / WhatsApp:</label>
-          <input
-            id="telefone-input"
-            name="telefone"
-            type="tel"
-            class="ceu-line-input"
-            placeholder="(11) 99999-9999"
-          />
-        </div>
-
-        <div class="ceu-question-block">
+        <!-- Pergunta 1: Cultura e Esporte (Categorias Laranja + Verde) -->
+        <div class="ceu-question-block border-orange">
+          <div class="question-meta">
+            <span class="cat-badge cat-orange">◆ Cultura</span>
+            <span class="cat-badge cat-green">▲ Esporte</span>
+          </div>
           <label for="q1-input" class="ceu-question-label">
             1. Quais atividades ou iniciativas você gostaria que o CEU oferecesse nas áreas de Cultura e Esporte?
           </label>
           <textarea
             id="q1-input"
             name="atividades_cultura_esporte"
-            rows="2"
+            rows="3"
             class="ceu-line-textarea"
-            placeholder="Escreva suas ideias..."
+            placeholder="Escreva suas ideias de oficinas, modalidades, eventos ou horários..."
           ></textarea>
         </div>
 
-        <div class="ceu-question-block">
+        <!-- Pergunta 2: Melhorias -->
+        <div class="ceu-question-block border-green">
+          <div class="question-meta">
+            <span class="cat-badge cat-blue">● Acesso &amp; Estrutura</span>
+          </div>
           <label for="q2-input" class="ceu-question-label">
-            2. O que podemos melhorar? Cultura e Esporte
+            2. O que podemos melhorar em Cultura e Esporte?
           </label>
           <textarea
             id="q2-input"
             name="melhorias_cultura_esporte"
-            rows="2"
+            rows="3"
             class="ceu-line-textarea"
-            placeholder="Conte onde podemos melhorar..."
+            placeholder="Conte onde podemos melhorar no atendimento, divulgação ou espaços..."
           ></textarea>
         </div>
 
-        <div class="ceu-question-block">
+        <!-- Pergunta 3: Lazer, Convivência e Protagonismo -->
+        <div class="ceu-question-block border-yellow">
+          <div class="question-meta">
+            <span class="cat-badge cat-yellow">■ Pertencimento &amp; Convivência</span>
+          </div>
           <label for="q3-input" class="ceu-question-label">
             3. Deixe sua sugestão, elogio ou comentário:
           </label>
           <textarea
             id="q3-input"
             name="sugestao_elogio_comentario"
-            rows="2"
+            rows="3"
             class="ceu-line-textarea"
-            placeholder="Escreva sua mensagem..."
+            placeholder="Escreva sua mensagem para a equipe do CEU..."
           ></textarea>
         </div>
 
         <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
 
         <footer class="main-actions">
-          <button id="submit-ceu-btn" class="btn-secondary btn-gold" type="submit">
+          <button id="submit-ceu-btn" class="btn-primary-ceu" type="submit">
             Enviar Resposta
           </button>
 
@@ -209,12 +248,17 @@
           </button>
         </footer>
 
-        <p class="ceu-footer-banner">
-          Sua participação faz a diferença! <span>|</span> CEU: um espaço de todos, feito com todos!
-        </p>
-        <p class="ceu-credits-footer">
-          Thifani Dias <span>•</span> Kaua Siqueira <span>•</span> Gabriel Siqueira
-        </p>
+        <div class="ceu-institutional-footer">
+          <p class="ceu-footer-banner">
+            Sua participação faz a diferença! <span>|</span> CEU: um espaço de todos, feito com todos!
+          </p>
+          <p class="ceu-partners-note">
+            Associação Phorte • Projeto CEU • Prefeitura de São Paulo
+          </p>
+          <p class="ceu-credits-footer">
+            Thifani Dias <span>•</span> Kaua Siqueira <span>•</span> Gabriel Siqueira
+          </p>
+        </div>
       </form>
     </div>
   </main>

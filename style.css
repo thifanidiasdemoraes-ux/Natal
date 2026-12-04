@@ -1,17 +1,30 @@
 /* Arquivo de estilos: style.css */
 :root {
+  /* Paleta Oficial do Brief de Branding CEU */
+  --ceu-blue: #0057a8;
+  --ceu-blue-dark: #003f7d;
+  --ceu-green: #2e7d32;
+  --ceu-yellow: #f2c94c;
+  --ceu-orange: #f2994a;
+
+  --blue-soft: #e8f2fc;
+  --green-soft: #e9f5ec;
+  --yellow-soft: #fff7d6;
+  --orange-soft: #fff0e1;
+
+  --ink: #111827;
+  --muted: #4b5563;
+  --line: #d8dee8;
+  --surface: #f5f7fa;
+
+  /* Paleta da Tela de Boas-Vindas Festiva */
   --gold-light: #ffe7a3;
   --gold-main: #d4af37;
   --gold-dark: #9e7b1e;
   --crimson: #8f1116;
   --crimson-bright: #c41e24;
-  --teal-brand: #0f6b72;
-  --ceu-blue: #1f6fb2;
-  --cream-bg: #f6efe6;
   --dark-bg: #140907;
-  --dark-card: #21100c;
   --text-light: #fbf6ef;
-  --text-muted: #d8c7b4;
 }
 
 * {
@@ -22,10 +35,11 @@
 
 html, body {
   width: 100%;
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
   background-color: var(--dark-bg);
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
   color: var(--text-light);
 }
 
@@ -63,7 +77,6 @@ html, body {
   pointer-events: none;
 }
 
-/* Contêiner com proporção exata 16:9 da imagem original */
 #image-stage {
   position: relative;
   width: min(100vw, calc(100vh * (16 / 9)));
@@ -81,7 +94,6 @@ html, body {
   transition: transform 0.6s ease;
 }
 
-/* Fallback caso a imagem não seja encontrada localmente */
 #fallback-banner {
   display: none;
   position: absolute;
@@ -121,7 +133,6 @@ html, body {
   color: #7a6a58;
 }
 
-/* Luzes natalinas sutis cintilando sobre as guirlandas */
 .fairy-light {
   position: absolute;
   width: 10px;
@@ -138,7 +149,6 @@ html, body {
   50% { opacity: 0.95; transform: scale(1.35); }
 }
 
-/* Hotspot interativo posicionado exatamente sobre o botão da árvore na imagem */
 #tree-hotspot {
   position: absolute;
   left: 50.25%;
@@ -166,7 +176,6 @@ html, body {
   transform: translate(-50%, -50%) scale(0.95);
 }
 
-/* Anel pulsante ao redor do botão vermelho */
 .pulse-ring {
   position: absolute;
   inset: -8%;
@@ -191,7 +200,6 @@ html, body {
   }
 }
 
-/* Tooltip sutil ao passar o mouse sobre o botão da árvore */
 .hotspot-tooltip {
   position: absolute;
   bottom: calc(100% + 12px);
@@ -219,7 +227,6 @@ html, body {
   transform: translateX(-50%) translateY(0);
 }
 
-/* Botão explícito "Entrar" na parte inferior da tela */
 .enter-cta-wrapper {
   position: absolute;
   bottom: 4.5%;
@@ -292,21 +299,18 @@ html, body {
 }
 
 /* =========================================================
-   TELA 2: FORMULÁRIO SOBRE A IMAGEM DE FUNDO
+   TELA 2: FORMULÁRIO ESCUTA CEU (COM ROLAGEM LIVRE)
 ========================================================= */
 #main-screen {
   position: fixed;
   inset: 0;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   background:
-    linear-gradient(160deg, rgba(20, 9, 7, 0.72) 0%, rgba(14, 5, 4, 0.65) 55%, rgba(24, 11, 8, 0.75) 100%),
-    radial-gradient(circle at top center, rgba(168, 28, 34, 0.22) 0%, transparent 55%),
+    linear-gradient(160deg, rgba(0, 48, 96, 0.78) 0%, rgba(17, 24, 39, 0.78) 55%, rgba(0, 87, 168, 0.72) 100%),
     url("imagem/WhatsApp Image 2026-12-01 at 20.19.49.jpeg") center center / cover no-repeat;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  padding: clamp(1.25rem, 3.5vh, 2.5rem) clamp(1rem, 4vw, 3rem);
+  display: block;
+  padding: clamp(1.25rem, 3.5vh, 2.5rem) clamp(1rem, 4vw, 3rem) 4rem;
   opacity: 0;
   visibility: hidden;
   transform: translateY(18px);
@@ -320,187 +324,320 @@ html, body {
   transform: translateY(0);
 }
 
-/* Cartão do formulário sobre o fundo */
+/* Cartão principal seguindo o grid e estrutura do manual CEU */
 .main-container {
   width: 100%;
-  max-width: 880px;
-  margin: auto;
-  border: 1px solid rgba(212, 175, 55, 0.45);
-  border-radius: 16px;
-  background: rgba(252, 249, 244, 0.94);
-  color: #1f2429;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(212, 175, 55, 0.08);
-  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  max-width: 920px;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
   position: relative;
 }
 
-/* Cabeçalho CEU */
+/* Barra superior com as 4 cores do sistema CEU */
+.ceu-top-bar {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  height: 8px;
+  width: 100%;
+}
+
+.bar-blue { background: var(--ceu-blue); }
+.bar-green { background: var(--ceu-green); }
+.bar-yellow { background: var(--ceu-yellow); }
+.bar-orange { background: var(--ceu-orange); }
+
+/* Cabeçalho institucional azul (ancoragem oficial do briefing) */
 .ceu-header {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
   gap: 1.5rem;
-  margin-bottom: 1.75rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.5rem, 3.5vw, 2.75rem);
+  background: var(--ceu-blue);
+  color: #ffffff;
 }
 
 .ceu-brand {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.45rem;
+  background: #ffffff;
+  color: var(--ceu-blue);
+  padding: 0.85rem 1.15rem;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+
+.ceu-logo-box {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
 }
 
 .ceu-emblem {
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
 }
 
 .ceu-wordmark {
-  font-size: 1.75rem;
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--ceu-blue);
+  line-height: 1;
+}
+
+.ceu-brand-tag {
+  font-size: 0.65rem;
   font-weight: 700;
+  text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #1e242b;
+  color: var(--muted);
+  text-align: center;
 }
 
 .ceu-titles {
-  text-align: center;
-  padding-right: 4rem;
+  text-align: left;
+}
+
+.ceu-pill-institutional {
+  display: inline-block;
+  padding: 4px 10px;
+  margin-bottom: 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
 }
 
 .ceu-main-title {
-  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
-  font-weight: 700;
-  color: var(--ceu-blue);
-  letter-spacing: 0.04em;
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
 }
 
 .ceu-subtitle {
-  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
   font-weight: 700;
-  color: var(--ceu-blue);
+  color: var(--ceu-yellow);
   margin-top: 0.25rem;
 }
 
 .ceu-helper {
-  font-size: clamp(0.85rem, 1.25vw, 1rem);
-  color: #4f5963;
-  margin-top: 0.2rem;
+  font-size: clamp(0.86rem, 1.2vw, 0.96rem);
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 0.25rem;
 }
 
-/* Campos do formulário */
+/* Faixa de pilares do sistema (Cor + Ícone + Texto para acessibilidade) */
+.ceu-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.85rem clamp(1.5rem, 3.5vw, 2.75rem);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.pillar-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.pillar-blue { background: var(--blue-soft); color: var(--ceu-blue); }
+.pillar-green { background: var(--green-soft); color: var(--ceu-green); }
+.pillar-yellow { background: var(--yellow-soft); color: #6e5200; }
+.pillar-orange { background: var(--orange-soft); color: #9a4a05; }
+
+/* Corpo do formulário */
 .ceu-form {
   display: flex;
   flex-direction: column;
-  gap: 1.2rem;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.5rem, 3.5vw, 2.75rem);
 }
 
 .ceu-unit-group {
-  border: none;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem 1.25rem;
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--ceu-blue);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  background: var(--surface);
 }
 
 .ceu-label {
-  font-size: 0.96rem;
-  font-weight: 600;
-  color: #1f2429;
-  white-space: nowrap;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.step-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--ceu-blue);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
 }
 
 .ceu-radio-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.75rem;
 }
 
 .ceu-radio-option {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.94rem;
-  color: #262c33;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
   cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ceu-radio-option:hover {
+  border-color: var(--ceu-blue);
+  background: var(--blue-soft);
 }
 
 .ceu-radio-option input[type="radio"] {
   accent-color: var(--ceu-blue);
-  width: 16px;
-  height: 16px;
+  width: 17px;
+  height: 17px;
   cursor: pointer;
+}
+
+.ceu-identity-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1.25rem;
 }
 
 .ceu-field-row {
   display: flex;
-  align-items: flex-end;
-  gap: 0.75rem;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .ceu-line-input {
-  flex: 1;
-  min-width: 180px;
-  border: none;
-  border-bottom: 1.5px solid #7e8892;
-  background: transparent;
-  padding: 0.35rem 0.5rem;
-  font-family: 'Montserrat', sans-serif;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 0.65rem 0.8rem;
+  font-family: 'Montserrat', Arial, sans-serif;
   font-size: 0.95rem;
-  color: #181d22;
+  color: var(--ink);
   outline: none;
-  transition: border-color 0.25s ease, background-color 0.25s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .ceu-line-input:focus {
-  border-bottom-color: var(--ceu-blue);
-  background: rgba(31, 111, 178, 0.05);
+  border-color: var(--ceu-blue);
+  box-shadow: 0 0 0 3px rgba(0, 87, 168, 0.15);
 }
 
+/* Blocos de perguntas categorizados */
 .ceu-question-block {
   display: flex;
   flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.border-orange { border-left: 6px solid var(--ceu-orange); }
+.border-green { border-left: 6px solid var(--ceu-green); }
+.border-yellow { border-left: 6px solid var(--ceu-yellow); }
+
+.question-meta {
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.45rem;
 }
 
+.cat-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.cat-blue { background: var(--blue-soft); color: var(--ceu-blue); }
+.cat-green { background: var(--green-soft); color: var(--ceu-green); }
+.cat-yellow { background: var(--yellow-soft); color: #6e5200; }
+.cat-orange { background: var(--orange-soft); color: #9a4a05; }
+
 .ceu-question-label {
   font-size: 0.96rem;
-  font-weight: 600;
-  color: #1f2429;
+  font-weight: 700;
+  color: var(--ink);
   line-height: 1.45;
 }
 
 .ceu-line-textarea {
   width: 100%;
   resize: vertical;
-  min-height: 54px;
-  border: none;
-  border-bottom: 1.5px solid #7e8892;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 26px,
-    #8c96a0 26px,
-    #8c96a0 27.5px
-  );
-  line-height: 27.5px;
-  padding: 0.15rem 0.4rem;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.92rem;
-  color: #181d22;
+  min-height: 74px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  padding: 0.65rem 0.8rem;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--ink);
   outline: none;
-  transition: border-color 0.25s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .ceu-line-textarea:focus {
-  border-bottom-color: var(--ceu-blue);
+  border-color: var(--ceu-blue);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(0, 87, 168, 0.15);
 }
 
 .form-feedback {
-  min-height: 1.25rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #156d44;
+  min-height: 1.35rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ceu-green);
   text-align: center;
 }
 
@@ -515,67 +652,95 @@ html, body {
   justify-content: center;
   gap: 0.85rem;
   flex-wrap: wrap;
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.btn-primary-ceu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  border-radius: 8px;
+  border: none;
+  background: var(--ceu-blue);
+  color: #ffffff;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 87, 168, 0.28);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary-ceu:hover,
+.btn-primary-ceu:focus-visible {
+  background: var(--ceu-blue-dark);
+  transform: translateY(-1px);
+  outline: none;
 }
 
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 11px 22px;
-  border-radius: 999px;
-  border: 1px solid rgba(158, 123, 30, 0.55);
-  background: rgba(25, 12, 8, 0.88);
-  color: var(--gold-light);
-  font-family: 'Montserrat', sans-serif;
+  padding: 11px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: 'Montserrat', Arial, sans-serif;
   font-size: 0.84rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
 }
 
-.btn-secondary:hover {
-  background: rgba(38, 18, 12, 0.96);
-  border-color: var(--gold-light);
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background: #e5ebf3;
+  border-color: #b8c4d4;
   transform: translateY(-1px);
+  outline: none;
 }
 
-.btn-gold {
-  background: linear-gradient(135deg, #c99e28 0%, #9b7414 100%);
-  color: #190c06;
-  border: none;
-}
-
-.btn-gold:hover {
-  background: linear-gradient(135deg, #dfb43b 0%, #b18619 100%);
-  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+.ceu-institutional-footer {
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
 }
 
 .ceu-footer-banner {
-  margin-top: 0.75rem;
-  text-align: center;
-  font-size: clamp(0.84rem, 1.2vw, 0.98rem);
+  font-size: clamp(0.86rem, 1.2vw, 0.98rem);
   font-weight: 700;
   color: var(--ceu-blue);
 }
 
 .ceu-footer-banner span {
   margin: 0 0.35rem;
-  color: #5a6570;
+  color: var(--muted);
+}
+
+.ceu-partners-note {
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
 }
 
 .ceu-credits-footer {
-  margin-top: 0.45rem;
-  text-align: center;
-  font-size: clamp(0.78rem, 1.05vw, 0.88rem);
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
   font-weight: 500;
-  color: #4f5963;
+  color: var(--muted);
 }
 
 .ceu-credits-footer span {
   margin: 0 0.4rem;
-  color: var(--gold-dark);
+  color: var(--ceu-orange);
 }
 
 /* Responsividade */
@@ -583,17 +748,15 @@ html, body {
   .ceu-header {
     grid-template-columns: 1fr;
     justify-items: center;
-    gap: 0.9rem;
+    text-align: center;
   }
 
   .ceu-titles {
-    padding-right: 0;
+    text-align: center;
   }
 
-  .ceu-field-row {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.35rem;
+  .ceu-identity-grid {
+    grid-template-columns: 1fr;
   }
 
   #tree-hotspot {
